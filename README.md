@@ -116,6 +116,7 @@ npm test -- --watch
 
 ## Project Structure
 ```
+├── .env                   # Environment variables (JWT_SECRET, PORT)
 ├── app.js                 # Express application setup
 ├── server.js              # Server entry point
 ├── package.json           # Dependencies & scripts
@@ -125,14 +126,18 @@ npm test -- --watch
 │   ├── setup.js           # Database schema & relationships
 │   ├── seed.js            # Sample test data
 │   └── models/
-│       ├── User.js        # User model
+│       ├── User.js        # User model (with password hashing)
 │       ├── Plant.js       # Plant model
 │       └── Trade.js       # Trade model
 ├── routes/
+│   ├── authRoutes.js      # Authentication endpoints (register, login)
 │   ├── userRoutes.js      # User CRUD endpoints
 │   ├── plantRoutes.js     # Plant CRUD endpoints
 │   └── tradeRoutes.js     # Trade CRUD endpoints
 ├── middleware/
+│   ├── auth.js            # JWT authentication middleware
+│   ├── authorize.js       # Role-based authorization middleware
+│   ├── checkOwnership.js  # Resource ownership validation
 │   ├── logger.js          # HTTP request logger
 │   └── errorHandler.js    # Global error handler
 └── tests/
@@ -140,17 +145,22 @@ npm test -- --watch
 ```
 
 ## Current MVP Features
-- ✅ User registration and profiles
+- ✅ User registration and authentication (JWT-based)
+- ✅ Secure password hashing with bcrypt
+- ✅ Role-based access control (RBAC)
+- ✅ Resource ownership validation
+- ✅ User profiles and management (CRUD)
 - ✅ Plant listing management (CRUD)
 - ✅ Trade request creation and status tracking
 - ✅ Request logging and error handling
 - ✅ SQLite database with relationships
-- ✅ Basic integration tests
+- ✅ API integration tests
 
 ## Known Limitations & Future Improvements
-- ⚠️ **Authentication**: No auth system yet (use `userId` directly in requests)
-- ⚠️ **Validation**: Limited input validation; needs enhancements
-- ⚠️ **Authorization**: No role-based access control
-- 📋 **Planned**: JWT authentication, email notifications, image uploads, user ratings
-
-See [CODE_REVIEW_FOCUS.md](CODE_REVIEW_FOCUS.md) for detailed code review notes.
+- ⚠️ **Validation**: Limited input validation; could enhance with more comprehensive checks
+- ⚠️ **Search & Filtering**: Basic endpoints only; could add advanced search/filtering capabilities
+- ⚠️ **Rate Limiting**: No rate limiting implemented; recommended for production
+- ⚠️ **Token Blacklisting**: No token revocation mechanism; consider for logout functionality
+- 🔄 **Pagination**: Could implement cursor-based pagination for large datasets
+- 🔄 **Analytics**: Trade completion statistics and user insights
+- 🔄 **Email Notifications**: Alert users of trade requests and status changes
