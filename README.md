@@ -144,23 +144,3 @@ npm test -- --watch
     └── api.test.js        # API integration tests
 ```
 
-## Current MVP Features
-- ✅ User registration and authentication (JWT-based)
-- ✅ Secure password hashing with bcrypt
-- ✅ Role-based access control (RBAC)
-- ✅ Resource ownership validation
-- ✅ User profiles and management (CRUD)
-- ✅ Plant listing management (CRUD)
-- ✅ Trade request creation and status tracking
-- ✅ Request logging and error handling
-- ✅ SQLite database with relationships
-- ✅ API integration tests
-
-## Known Limitations & Future Improvements
-- ⚠️ **Validation**: Limited input validation; could enhance with more comprehensive checks
-- ⚠️ **Search & Filtering**: Basic endpoints only; could add advanced search/filtering capabilities
-- ⚠️ **Rate Limiting**: No rate limiting implemented; recommended for production
-- ⚠️ **Token Blacklisting**: No token revocation mechanism; consider for logout functionality
-- 🔄 **Pagination**: Could implement cursor-based pagination for large datasets
-- 🔄 **Analytics**: Trade completion statistics and user insights
-- 🔄 **Email Notifications**: Alert users of trade requests and status changes
