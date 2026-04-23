@@ -1,7 +1,8 @@
 # Urban Flora Exchange API
 
 A community-driven REST API for plant enthusiasts to share and swap plant cuttings. This MVP enables users to list plants they're willing to trade, discover available plants, and manage trade requests.
-
+https://documenter.getpostman.com/view/52512207/2sBXqFNhug 
+https://backend-assignment-11.onrender.com/ 
 ## How It Works
 
 ### Core Concepts
